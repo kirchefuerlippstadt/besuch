@@ -31,9 +31,9 @@ a{color:inherit}
 .seite{min-height:100%;display:grid;grid-template-rows:auto 1fr;padding:max(18px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px}header a{display:inline-flex;align-items:center;gap:12px;min-height:46px;text-decoration:none;font-weight:600}
 main{display:grid;align-content:start;width:100%;max-width:400px;margin:0 auto;padding:clamp(10px,7vh,72px) 0 28px}
-.blick{animation:rein .5s var(--ease) both}.blick[hidden]{display:none}.rueck .blick{animation-name:reinr}
+.blick{padding-top:clamp(28px,5vh,64px);animation:rein .5s var(--ease) both}.blick[hidden]{display:none}.rueck .blick{animation-name:reinr}
 @keyframes rein{from{opacity:0;transform:translateY(18px)}}@keyframes reinr{from{opacity:0;transform:translateY(-18px)}}
-.start{text-align:center;padding-top:clamp(28px,5vh,64px)}
+.start{text-align:center}
 .start>p{margin-top:14px;font-size:1.0625rem;text-wrap:pretty}
 /* Auf breiten Bildschirmen steht der Satz in einer Zeile */
 @media(min-width:800px){.start>p{width:max-content;margin-left:50%;transform:translateX(-50%)}}
