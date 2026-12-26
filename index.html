@@ -58,6 +58,7 @@ output{text-align:center;font:700 1.75rem/1 "Playfair Display",Georgia,serif;fon
 textarea{display:block;width:100%;padding:16px 18px 0;border:0;background:none;color:inherit;font:400 1.0625rem/1.5 Poppins,sans-serif;resize:none;field-sizing:content;min-height:6.5em}textarea:focus-visible{outline:0}
 #stift{justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px;border:0;background:none;color:#6E4029;font:600 .95rem/1.3 Poppins,sans-serif;cursor:pointer}#stift:focus-visible{outline:0;text-decoration:underline}#stift svg{width:19px;height:19px}
 textarea:focus+#stift{visibility:hidden}
+.ende p{margin-top:14px}.ende .ort{margin-top:22px;padding-top:20px;border-top:1px solid var(--li)}.ende b{font-weight:600}
 .fehler{margin-top:10px;color:var(--rot);font-size:.95rem}.fehler:empty{display:none}
 .klein{margin-top:14px;font-size:.875rem;text-align:center;color:var(--soft)}.punkte{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px;font-size:.875rem;line-height:1.45}.punkte li{display:flex;gap:10px}.punkte svg{flex:none;width:1.15em;height:1.15em;margin-top:.15em;color:var(--ac)}.klein a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 details{border-bottom:1px solid var(--li)}details:last-child{border:0}#liste{margin-top:22px;text-align:left}
@@ -94,6 +95,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 <div class="blick" hidden><h2 tabindex="-1">Wann möchtest du kommen?</h2><div class="tage" id="tage"></div><button class="leise zur" type="button">Zurück</button></div>
 <div class="blick" hidden><h2 tabindex="-1">Wer kommt?</h2><div id="wer"></div><button class="knopf">Weiter</button><button class="leise zur" type="button">Zurück</button></div>
 <div class="blick" hidden><h2 tabindex="-1">Deine Nachricht</h2><div class="blase"><textarea id="nachricht" aria-label="Deine Nachricht, du kannst sie noch ändern"></textarea><button type="button" id="stift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19zM14.500 6l3.500 3.500"/></svg>Bearbeiten</button></div><a class="knopf" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 11.700a8.500 8.500 0 0 1-12.600 7.500L3.500 20.500l1.300-4.300a8.500 8.500 0 1 1 15.700-4.500z"/><path d="M8.500 11.500h7M8.500 14.500h4"/></svg>In WhatsApp öffnen</a><ul class="punkte"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Kein Newsletter-Abo</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Kontakt wird nicht gespeichert</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>Chat löscht sich nach 90 Tagen, auf Wunsch früher</span></li></ul><p class="klein"><a href="https://steps.kirchefuerlippstadt.de/datenschutz/#besuch" target="_blank" rel="noopener">Mehr zum Datenschutz</a></p><button class="leise zur" type="button">Zurück</button></div>
+<div class="blick ende" hidden><h2 tabindex="-1" id="bald"></h2><p>Hast du die Nachricht in WhatsApp abgeschickt? Dann ist alles erledigt, und wir melden uns bei dir.</p><p class="ort"><b id="termin"></b><br>JUPP, Görresstraße&nbsp;2, Lippstadt</p><a class="knopf" href="https://www.google.com/maps/dir/?api=1&amp;destination=G%C3%B6rresstra%C3%9Fe%202%2C%2059557%20Lippstadt" target="_blank" rel="noopener">Route öffnen</a><a class="leise" id="wa2" target="_blank" rel="noopener">WhatsApp noch einmal öffnen</a></div>
 </form>
 </main>
 <div class="weg" id="weg" hidden><p id="wegtext" aria-live="polite"></p><div aria-hidden="true"><i></i><i></i><i></i></div></div>
@@ -136,14 +138,16 @@ return`Wir sind ${l.join(', ').replace(/, ([^,]*)$/,' und $1')}.`};
 const entwerfe=()=>{const wann=z.tag==='offen'?'euch bald zum ersten Mal besuchen. Den genauen Sonntag weiß ich noch nicht.':`euch am Sonntag, ${lang(ausIso(z.tag))}, zum ersten Mal besuchen.`;
 return`Hallo, ich bin ${z.name} und möchte ${wann} ${werText()}`};
 const link=()=>{const t=$('nachricht');if(!CSS.supports('field-sizing','content')){t.style.height='auto';t.style.height=t.scrollHeight+'px'} // ältere Browser
-$('wa').href=`https://wa.me/${NUMMER}?text=${encodeURIComponent($('nachricht').value.trim())}`};
+$('wa').href=$('wa2').href=`https://wa.me/${NUMMER}?text=${encodeURIComponent($('nachricht').value.trim())}`};
 
 /* Ansichten: #start und #planen; die Schritte im Planer laufen ohne eigene Adresse */
 const zeige=(i,fokus=true)=>{$('main').classList.toggle('rueck',i<jetzt);jetzt=i;blicke.forEach((b,k)=>b.hidden=k!==i);
 if(i)z.s=i-1;if(i===2)tage();if(i===3)zahl();if(i===4){$('nachricht').value=z.text??entwerfe();link()}
-$('weg').hidden=!i;$('wegtext').textContent=i>3?'Fertig, nur noch absenden':`Frage ${i} von 3`;requestAnimationFrame(()=>$('weg').querySelectorAll('i').forEach((e,k)=>e.classList.toggle('an',k<i)));
+if(i===5){$('bald').textContent=`Bis bald, ${z.name}!`;$('termin').textContent=z.tag==='offen'?'Sonntags ab 10:45 Uhr':`Sonntag, ${lang(ausIso(z.tag))}, ab 10:45 Uhr`}
+$('weg').hidden=!i||i===5;$('wegtext').textContent=i>3?'Fertig, nur noch absenden':`Frage ${i} von 3`;requestAnimationFrame(()=>$('weg').querySelectorAll('i').forEach((e,k)=>e.classList.toggle('an',k<i)));
 scrollTo(0,0);if(fokus&&i)(i===1?$('vorname'):blicke[i].querySelector('h2')).focus({preventScroll:true})};
-const adresse=(fokus=true)=>zeige(location.hash==='#planen'?1+z.s:0,fokus);
+/* Nach dem Abschluss beginnt der Planer beim nächsten Mal wieder vorn */
+const adresse=(fokus=true)=>{if(location.hash!=='#planen'&&z.s===4){z.s=0;z.text=null}zeige(location.hash==='#planen'?1+z.s:0,fokus)};
 addEventListener('hashchange',()=>adresse());
 $('planen').addEventListener('submit',e=>{e.preventDefault();
 if(z.s===0){z.name=$('vorname').value.trim();$('fehler').textContent=z.name?'':'Bitte trag deinen Vornamen ein.';if(!z.name)return $('vorname').focus()}
@@ -155,6 +159,8 @@ $('wer').innerHTML=WER.map(([n,zusatz],i)=>`<div class="zahl"><b>${n}${zusatz&&`
 $('wer').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const i=+b.dataset.w;z.p[i]=Math.min(9,Math.max(i?0:1,z.p[i]+ +b.dataset.d));z.text=null;zahl()};
 $('vorname').addEventListener('input',()=>{z.name=$('vorname').value;z.text=null;$('fehler').textContent=''});
 $('stift').onclick=()=>{const t=$('nachricht');t.focus();t.setSelectionRange(t.value.length,t.value.length)};
+/* Schlussansicht erst zeigen, wenn WhatsApp schon aufgeht */
+$('wa').addEventListener('click',()=>setTimeout(()=>{if(jetzt===4)zeige(5)},700));
 $('nachricht').addEventListener('input',()=>{z.text=$('nachricht').value;link()});
 
 // Hell/Dunkel, wie auf groups. und teams.
