@@ -61,8 +61,8 @@ textarea:focus+#stift{visibility:hidden}
 .fehler{margin-top:10px;color:var(--rot);font-size:.95rem}.fehler:empty{display:none}
 .klein{margin-top:14px;font-size:.875rem;text-align:center;color:var(--soft)}.punkte{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px;font-size:.875rem;line-height:1.45}.punkte li{display:flex;gap:10px}.punkte svg{flex:none;width:1.15em;height:1.15em;margin-top:.15em;color:var(--ac)}.klein a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 details{border-bottom:1px solid var(--li)}details:last-child{border:0}#liste{margin-top:22px;text-align:left}
-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;padding:10px 0;font-weight:500;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}summary svg{flex:none;width:20px;height:20px;color:var(--ac);transition:transform .35s var(--ease)}details[open] summary svg{transform:rotate(45deg)}
+summary{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 0;font-weight:500;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary svg{flex:none;width:20px;height:20px;color:var(--ac);transition:transform .35s var(--ease)}summary span{flex:1}summary .bild{width:22px;height:22px}details[open] .plus{transform:rotate(45deg)}
 details p{padding:0 0 18px}details a{color:var(--ac);font-weight:500}
 @supports(interpolate-size:allow-keywords){:root{interpolate-size:allow-keywords}details::details-content{height:0;overflow:clip;transition:height .42s var(--ease),content-visibility .42s allow-discrete}details[open]::details-content{height:auto}}
 /* Fortschritt im Planer */
@@ -110,10 +110,16 @@ const INFOS=[
 ['Anfahrt','Sonntags um 11&nbsp;Uhr im JUPP, Görresstraße&nbsp;2, Lippstadt. Wir sind im 2.&nbsp;Obergeschoss, leider ohne Aufzug. Parken kannst du an der Josefkirchstraße neben der St.&nbsp;Josef Kirche.<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=G%C3%B6rresstra%C3%9Fe%202%2C%2059557%20Lippstadt" target="_blank" rel="noopener">Route öffnen</a>'],
 ['Kinder','Kinder sind herzlich willkommen. Nach der Musik gibt es für 3- bis 6-Jährige meistens ein eigenes Programm.'],
 ['Kleidung','Zieh an, worin du dich wohlfühlst.']];
+/* Symbole vor den Aufklappern (Lucide, ISC-Lizenz) */
+const ICONS={
+Ablauf:'M12 7v5l3.300 2M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z',
+Anfahrt:'M12 21.500c-3-3-7-7-7-11.500a7 7 0 0 1 14 0c0 4.500-4 8.500-7 11.500zM12 7.500a2.500 2.500 0 1 0 0 5a2.500 2.500 0 0 0 0-5z',
+Kinder:'M9 12h.01M15 12h.01M10 16c.5.3 1.200.5 2 .5s1.500-.2 2-.5M19 6.300a9 9 0 0 1 1.800 3.900 2 2 0 0 1 0 3.600 9 9 0 0 1-17.600 0 2 2 0 0 1 0-3.600A9 9 0 0 1 12 3c2 0 3.500 1.100 3.500 2.500s-.9 2.500-2 2.500c-.8 0-1.500-.4-1.500-1',
+Kleidung:'M20.380 3.460 16 2a4 4 0 0 1-8 0L3.620 3.460a2 2 0 0 0-1.340 2.230l.58 3.470a1 1 0 0 0 .99.84H6v10c0 1.100.9 2 2 2h8a2 2 0 0 0 2-2V10h2.150a1 1 0 0 0 .99-.84l.58-3.470a2 2 0 0 0-1.340-2.230z'};
 /* ========================= */
 
 const $=i=>document.getElementById(i),schritte=[...$('planen').children],blicke=[$('start'),...schritte];
-$('liste').innerHTML=INFOS.map(([f,a])=>`<details name="i"><summary>${f}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>${a}</p></details>`).join('');
+$('liste').innerHTML=INFOS.map(([f,a])=>`<details name="i"><summary><svg class="bild" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[f]||''}"/></svg><span>${f}</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>${a}</p></details>`).join('');
 
 let z={s:0,tag:null,p:[1,0,0],name:'',text:null},jetzt=0;
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
