@@ -38,7 +38,7 @@ main{display:grid;align-content:start;width:100%;max-width:400px;margin:0 auto;p
 /* Auf breiten Bildschirmen steht der Satz in einer Zeile */
 @media(min-width:800px){.start>p{width:max-content;margin-left:50%;transform:translateX(-50%)}}
 .knopf{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:28px;padding:12px 24px;border-radius:99px;border:0;background:var(--ac);color:var(--bg);font:600 1rem/1.3 Poppins,sans-serif;text-align:center;text-decoration:none;cursor:pointer;transition:transform .35s var(--ease)}
-.knopf:active{transform:scale(.98)}.knopf svg{width:24px;height:24px;flex:none}
+.knopf[hidden]{display:none}.knopf:active{transform:scale(.98)}.knopf svg{width:24px;height:24px;flex:none}
 .leise{display:block;width:100%;min-height:48px;margin-top:8px;padding:10px;border:0;background:none;color:var(--ac);font:500 1rem/1.4 Poppins,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
 :focus-visible{outline:3px solid var(--ac);outline-offset:3px}
 input{width:100%;margin-top:22px;padding:10px 2px;border:0;border-bottom:2px solid var(--ac);border-radius:0;background:none;color:inherit;font:400 1.375rem/1.4 Poppins,sans-serif}
@@ -95,7 +95,7 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 <div class="blick" hidden><h2 tabindex="-1">Wann möchtest du kommen?</h2><div class="tage" id="tage"></div><button class="leise zur" type="button">Zurück</button></div>
 <div class="blick" hidden><h2 tabindex="-1">Wer kommt?</h2><div id="wer"></div><button class="knopf">Weiter</button><button class="leise zur" type="button">Zurück</button></div>
 <div class="blick" hidden><h2 tabindex="-1">Deine Nachricht</h2><div class="blase"><textarea id="nachricht" aria-label="Deine Nachricht, du kannst sie noch ändern"></textarea><button type="button" id="stift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19zM14.500 6l3.500 3.500"/></svg>Bearbeiten</button></div><a class="knopf" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 11.700a8.500 8.500 0 0 1-12.600 7.500L3.500 20.500l1.300-4.300a8.500 8.500 0 1 1 15.700-4.500z"/><path d="M8.500 11.500h7M8.500 14.500h4"/></svg>In WhatsApp öffnen</a><ul class="punkte"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Kein Newsletter-Abo</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Kontakt wird nicht gespeichert</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>Chat löscht sich nach 90 Tagen, auf Wunsch früher</span></li></ul><p class="klein"><a href="https://steps.kirchefuerlippstadt.de/datenschutz/#besuch" target="_blank" rel="noopener">Mehr zum Datenschutz</a></p><button class="leise zur" type="button">Zurück</button></div>
-<div class="blick ende" hidden><h2 tabindex="-1" id="bald"></h2><p>Hast du die Nachricht in WhatsApp abgeschickt? Dann ist alles erledigt, und wir melden uns bei dir.</p><p class="ort"><b id="termin"></b><br>JUPP, Görresstraße&nbsp;2, Lippstadt</p><a class="knopf" href="https://www.google.com/maps/dir/?api=1&amp;destination=G%C3%B6rresstra%C3%9Fe%202%2C%2059557%20Lippstadt" target="_blank" rel="noopener">Route öffnen</a><a class="leise" id="wa2" target="_blank" rel="noopener">WhatsApp noch einmal öffnen</a></div>
+<div class="blick ende" hidden><h2 tabindex="-1" id="bald"></h2><p>Hast du die Nachricht in WhatsApp abgeschickt? Dann ist alles erledigt, und wir melden uns bei dir.</p><p class="ort"><b id="termin"></b><br>JUPP, Görresstraße&nbsp;2, Lippstadt</p><a class="knopf" id="kal" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.500v4M16 2.500v4M3.500 10h17M5.500 4.500h13a2 2 0 0 1 2 2v12.500a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V6.500a2 2 0 0 1 2-2zM12 13v5M9.500 15.500h5"/></svg>In Kalender eintragen</a><a class="knopf" id="route" href="https://www.google.com/maps/dir/?api=1&amp;destination=G%C3%B6rresstra%C3%9Fe%202%2C%2059557%20Lippstadt" target="_blank" rel="noopener">Route öffnen</a><a class="leise" id="wa2" target="_blank" rel="noopener">WhatsApp noch einmal öffnen</a></div>
 </form>
 </main>
 <div class="weg" id="weg" hidden><p id="wegtext" aria-live="polite"></p><div aria-hidden="true"><i></i><i></i><i></i></div></div>
@@ -112,6 +112,8 @@ const INFOS=[
 ['Anfahrt','Sonntags um 11&nbsp;Uhr im JUPP, Görresstraße&nbsp;2, Lippstadt. Wir sind im 2.&nbsp;Obergeschoss, leider ohne Aufzug. Parken kannst du an der Josefkirchstraße neben der St.&nbsp;Josef Kirche.<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=G%C3%B6rresstra%C3%9Fe%202%2C%2059557%20Lippstadt" target="_blank" rel="noopener">Route öffnen</a>'],
 ['Kinder','Kinder sind herzlich willkommen. Nach der Musik gibt es für 3- bis 6-Jährige meistens ein eigenes Programm.'],
 ['Kleidung','Zieh an, worin du dich wohlfühlst.']];
+/* Termin für den Kalender, gehört zu kalender-erzeugen.py */
+const TERMIN={titel:'Gottesdienst – Kirche für Lippstadt',ort:'JUPP, Görresstraße 2, 59557 Lippstadt',info:'Einlass ab 10:45 Uhr, Beginn um 11 Uhr. Wir sind im 2. Obergeschoss, leider ohne Aufzug. Parken kannst du an der Josefkirchstraße neben der St. Josef Kirche. https://besuch.kirchefuerlippstadt.de/'};
 /* Symbole vor den Aufklappern (Lucide, ISC-Lizenz) */
 const ICONS={
 Ablauf:'M12 7v5l3.300 2M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z',
@@ -140,10 +142,15 @@ return`Hallo, ich bin ${z.name} und möchte ${wann} ${werText()}`};
 const link=()=>{const t=$('nachricht');if(!CSS.supports('field-sizing','content')){t.style.height='auto';t.style.height=t.scrollHeight+'px'} // ältere Browser
 $('wa').href=$('wa2').href=`https://wa.me/${NUMMER}?text=${encodeURIComponent($('nachricht').value.trim())}`};
 
+/* Kalender: Android bekommt den Google-Kalender, alle anderen eine Termindatei aus kalender/ (siehe kalender-erzeugen.py) */
+const kalender=tag=>{if(!/Android/i.test(navigator.userAgent))return`https://besuch.kirchefuerlippstadt.de/kalender/${tag}.ics`;
+const t=tag.replace(/-/g,'');return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:TERMIN.titel,dates:`${t}T104500/${t}T121500`,ctz:'Europe/Berlin',location:TERMIN.ort,details:TERMIN.info})};
+
 /* Ansichten: #start und #planen; die Schritte im Planer laufen ohne eigene Adresse */
 const zeige=(i,fokus=true)=>{$('main').classList.toggle('rueck',i<jetzt);jetzt=i;blicke.forEach((b,k)=>b.hidden=k!==i);
 if(i)z.s=i-1;if(i===2)tage();if(i===3)zahl();if(i===4){$('nachricht').value=z.text??entwerfe();link()}
-if(i===5){$('bald').textContent=`Bis bald, ${z.name}!`;$('termin').textContent=z.tag==='offen'?'Sonntags ab 10:45 Uhr':`Sonntag, ${lang(ausIso(z.tag))}, ab 10:45 Uhr`}
+if(i===5){$('kal').hidden=z.tag==='offen';$('route').hidden=!$('kal').hidden;if(z.tag!=='offen'){$('kal').href=kalender(z.tag);$('kal').target=$('kal').href.endsWith('.ics')&&self===top?'':'_blank'} // Termindatei ohne leeren Tab
+$('bald').textContent=`Bis bald, ${z.name}!`;$('termin').textContent=z.tag==='offen'?'Sonntags ab 10:45 Uhr':`Sonntag, ${lang(ausIso(z.tag))}, ab 10:45 Uhr`}
 $('weg').hidden=!i||i===5;$('wegtext').textContent=i>3?'Fertig, nur noch absenden':`Frage ${i} von 3`;requestAnimationFrame(()=>$('weg').querySelectorAll('i').forEach((e,k)=>e.classList.toggle('an',k<i)));
 scrollTo(0,0);if(fokus&&i)(i===1?$('vorname'):blicke[i].querySelector('h2')).focus({preventScroll:true})};
 /* Nach dem Abschluss beginnt der Planer beim nächsten Mal wieder vorn */

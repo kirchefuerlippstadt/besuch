@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kirche für Lippstadt//Besuch//DE
+BEGIN:VEVENT
+UID:2028-09-10@besuch.kirchefuerlippstadt.de
+DTSTAMP:20261227T000000Z
+DTSTART:20280910T084500Z
+DTEND:20280910T101500Z
+SUMMARY:Gottesdienst – Kirche für Lippstadt
+LOCATION:JUPP\, Görresstraße 2\, 59557 Lippstadt
+DESCRIPTION:Einlass ab 10:45 Uhr\, Beginn um 11 Uhr. Gegen 12:15 Uhr öffn
+ et das Café. Wir sind im 2. Obergeschoss\, leider ohne Aufzug. Parken kan
+ nst du an der Josefkirchstraße neben der St. Josef Kirche.
+URL:https://besuch.kirchefuerlippstadt.de/
+END:VEVENT
+END:VCALENDAR
