@@ -129,9 +129,9 @@ $('liste').innerHTML=INFOS.map(([f,a])=>`<details name="i"><summary><svg class="
 let z={s:0,tag:null,p:[1,0,0],name:'',text:null},jetzt=0;
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const lang=d=>d.toLocaleDateString('de-DE',{day:'numeric',month:'long'});
-/* Die nächsten vier Sonntage; der heutige zählt nur bis 11 Uhr */
+/* Die nächsten vier Sonntage, nie der heutige: am Sonntag selbst ist es zum Planen zu spät */
 const sonntage=()=>{const j=new Date(),d=new Date(j.getFullYear(),j.getMonth(),j.getDate()),r=[];
-d.setDate(d.getDate()+(7-d.getDay())%7);if(j.getDay()===0&&j.getHours()>=11)d.setDate(d.getDate()+7);
+d.setDate(d.getDate()+7-d.getDay());
 while(r.length<4){if(!AUSFALL.includes(iso(d)))r.push(new Date(d));d.setDate(d.getDate()+7)}return r};
 const ausIso=s=>{const[y,m,t]=s.split('-').map(Number);return new Date(y,m-1,t)};
 const tage=()=>{$('tage').innerHTML=sonntage().map(d=>`<button type="button" data-t="${iso(d)}" aria-pressed="${z.tag===iso(d)}">${lang(d)}</button>`).join('')+`<button type="button" data-t="offen" aria-pressed="${z.tag==='offen'}">Weiß ich noch nicht</button>`};
