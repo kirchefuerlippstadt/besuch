@@ -134,7 +134,7 @@ const sonntage=()=>{const j=new Date(),d=new Date(j.getFullYear(),j.getMonth(),j
 d.setDate(d.getDate()+7-d.getDay());
 while(r.length<4){if(!AUSFALL.includes(iso(d)))r.push(new Date(d));d.setDate(d.getDate()+7)}return r};
 const ausIso=s=>{const[y,m,t]=s.split('-').map(Number);return new Date(y,m-1,t)};
-const tage=()=>{$('tage').innerHTML=sonntage().map(d=>`<button type="button" data-t="${iso(d)}" aria-pressed="${z.tag===iso(d)}">${lang(d)}</button>`).join('')+`<button type="button" data-t="offen" aria-pressed="${z.tag==='offen'}">Weiß ich noch nicht</button>`};
+const tage=()=>{$('tage').innerHTML=sonntage().map(d=>`<button type="button" data-t="${iso(d)}" aria-pressed="${z.tag===iso(d)}">Sonntag, ${lang(d)}</button>`).join('')+`<button type="button" data-t="offen" aria-pressed="${z.tag==='offen'}">Weiß ich noch nicht</button>`};
 const zahl=()=>WER.forEach((_,i)=>{$('p'+i).textContent=z.p[i];$('m'+i).disabled=z.p[i]<=(i?0:1);$('a'+i).disabled=z.p[i]>=9});
 const werText=()=>{if(z.p.join()==='1,0,0')return'Ich komme allein.';const l=z.p.map((n,i)=>n&&(n===1?WER[i][2]:`${n} ${WER[i][3]}`)).filter(Boolean);
 return`Wir sind ${l.join(', ').replace(/, ([^,]*)$/,' und $1')}.`};
