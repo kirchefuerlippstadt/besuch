@@ -12,15 +12,16 @@
 <meta property="og:url" content="https://besuch.kirchefuerlippstadt.de/">
 <meta property="og:title" content="Dein erster Besuch in der Kirche für Lippstadt">
 <meta property="og:description" content="Sonntags um 11 Uhr im JUPP. Komm spontan vorbei oder plane deinen Besuch.">
-<meta name="theme-color" content="#232425">
+<meta name="theme-color" content="#171717">
 <style>
 @font-face{font-family:"Playfair Display";font-weight:700;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2")}
 /* Dunkel: Anthrazit, hell: Cremeweiß; Akzente aus der KFL-Palette */
-:root{color-scheme:dark;--bg:#232425;--ink:#F9F7F6;--soft:#DCD7C9;--ac:#CB9E7B;--li:rgba(249,247,246,.2);--rot:#F0B79A;--ease:cubic-bezier(.3,.8,.3,1)}
-:root[data-theme=light]{color-scheme:light;--bg:#F9F7F6;--ink:#232425;--soft:#55575A;--ac:#8D5637;--li:rgba(35,36,37,.24);--rot:#9B2C1A}
+/* Nur die sechs KFL-Farben: Anthrazit #171717, Cremeweiß #F9F7F6, Hellgrün #3F4F44, Dunkelgrün #2C3930, Hellbraun #BA8B68, Dunkelbraun #8D5637 */
+:root{color-scheme:dark;--bg:#171717;--ink:#F9F7F6;--soft:#F9F7F6;--ac:#BA8B68;--li:#3F4F44;--ease:cubic-bezier(.3,.8,.3,1)}
+:root[data-theme=light]{color-scheme:light;--bg:#F9F7F6;--ink:#171717;--soft:#2C3930;--ac:#8D5637;--li:#BA8B68}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
@@ -42,24 +43,24 @@ main{display:grid;align-content:start;width:100%;max-width:400px;margin:0 auto;p
 .leise{display:block;width:100%;min-height:48px;margin-top:8px;padding:10px;border:0;background:none;color:var(--ac);font:500 1rem/1.4 Poppins,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
 :focus-visible{outline:3px solid var(--ac);outline-offset:3px}
 input{width:100%;margin-top:22px;padding:10px 2px;border:0;border-bottom:2px solid var(--ac);border-radius:0;background:none;color:inherit;font:400 1.375rem/1.4 Poppins,sans-serif}
-input:focus-visible{outline:0;border-color:var(--ink)}
+input::placeholder{color:var(--ac);opacity:1}input:focus-visible{outline:0;border-color:var(--ink)}
 .tage{display:grid;gap:10px;margin-top:22px}
 .tage button{min-height:54px;padding:10px 20px;border-radius:99px;border:1.5px solid var(--li);background:none;color:inherit;font:500 1rem/1.3 Poppins,sans-serif;cursor:pointer;transition:background .3s,color .3s,transform .35s var(--ease)}
-.tage button:active{transform:scale(.98)}.tage [aria-pressed=true]{background:#DCD7C9;color:#232425}
+.tage button:active{transform:scale(.98)}.tage [aria-pressed=true]{background:#3F4F44;border-color:#3F4F44;color:#F9F7F6}
 #wer{margin-top:14px}
 .zahl{display:grid;grid-template-columns:minmax(0,1fr) 48px 2.2rem 48px;gap:6px;align-items:center;min-height:80px;border-bottom:1px solid var(--li)}.zahl:last-child{border:0}
 .zahl b{font-weight:500;font-size:1.0625rem;line-height:1.35}.zahl small{display:block;font-weight:400;font-size:.875rem;color:var(--soft)}
 .zahl button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--li);background:none;color:inherit;cursor:pointer;display:grid;place-items:center;transition:opacity .3s,transform .35s var(--ease)}
-.zahl button:active{transform:scale(.92)}.zahl button:disabled{opacity:.3;cursor:default}.zahl svg{width:20px;height:20px}
+.zahl button:active{transform:scale(.92)}.zahl button:disabled{color:var(--li);cursor:default}.zahl svg{width:20px;height:20px}
 output{text-align:center;font:700 1.75rem/1 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums}
 /* Nachricht als Sprechblase, der Stift zeigt, dass man sie ändern kann */
-.blase{margin-top:22px;border-radius:20px 20px 4px 20px;background:#DCD7C9;color:#232425;display:grid}
+.blase{margin-top:22px;border-radius:20px 20px 4px 20px;background:#3F4F44;color:#F9F7F6;display:grid}
 .blase:focus-within{outline:3px solid var(--ac);outline-offset:3px}
 textarea{display:block;width:100%;padding:16px 18px 0;border:0;background:none;color:inherit;font:400 1.0625rem/1.5 Poppins,sans-serif;resize:none;field-sizing:content;min-height:6.5em}textarea:focus-visible{outline:0}
-#stift{justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px;border:0;background:none;color:#6E4029;font:600 .95rem/1.3 Poppins,sans-serif;cursor:pointer}#stift:focus-visible{outline:0;text-decoration:underline}#stift svg{width:19px;height:19px}
+#stift{justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px;border:0;background:none;color:#F9F7F6;font:600 .95rem/1.3 Poppins,sans-serif;cursor:pointer}#stift:focus-visible{outline:0;text-decoration:underline}#stift svg{width:19px;height:19px}
 textarea:focus+#stift{visibility:hidden}
 .ende p{margin-top:14px}.ende .ort{margin-top:22px;padding-top:20px;border-top:1px solid var(--li)}.ende b{font-weight:600}
-.fehler{margin-top:10px;color:var(--rot);font-size:.95rem}.fehler:empty{display:none}
+.fehler{margin-top:10px;color:var(--ac);font-size:.95rem}.fehler:empty{display:none}
 .klein{margin-top:14px;font-size:.875rem;text-align:center;color:var(--soft)}.punkte{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px;font-size:.875rem;line-height:1.45}.punkte li{display:flex;gap:10px}.punkte svg{flex:none;width:1.15em;height:1.15em;margin-top:.15em;color:var(--ac)}.klein a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 details{border-bottom:1px solid var(--li)}details:last-child{border:0}#liste{margin-top:22px;text-align:left}
 summary{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 0;font-weight:500;cursor:pointer;list-style:none}
@@ -68,7 +69,7 @@ details p{padding:0 0 18px}details a{color:var(--ac);font-weight:500}
 @supports(interpolate-size:allow-keywords){:root{interpolate-size:allow-keywords}details::details-content{height:0;overflow:clip;transition:height .42s var(--ease),content-visibility .42s allow-discrete}details[open]::details-content{height:auto}}
 /* Fortschritt im Planer */
 .weg{position:sticky;bottom:0;background:var(--bg);width:100%;max-width:400px;margin:0 auto;padding:10px 0 max(14px,env(safe-area-inset-bottom,0px));text-align:center;font-size:.875rem;color:var(--soft)}.weg[hidden],.weg:not([hidden])+footer{display:none}
-.weg div{display:flex;gap:8px;margin-top:8px}.weg i{flex:1;height:6px;border-radius:9px;background:var(--li);overflow:hidden}
+.weg div{display:flex;gap:8px;margin-top:8px}.weg i{flex:1;height:6px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--li);overflow:hidden}
 .weg i::after{content:"";display:block;height:100%;border-radius:9px;background:var(--ac);transform:translateX(-101%);transition:transform .5s var(--ease)}.weg .an::after{transform:none}
 footer{display:flex;justify-content:center;gap:24px;font-size:.875rem;color:var(--soft)}footer a{padding:12px 0;text-decoration:none}
 @media(max-height:760px){main{padding-top:10px}.start>p{margin-top:10px}.start .knopf{margin-top:20px}}
