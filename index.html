@@ -20,7 +20,7 @@
 @font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2")}
 /* Dunkel: Anthrazit, hell: Cremeweiß; Akzente aus der KFL-Palette */
 /* Nur die sechs KFL-Farben: Anthrazit #171717, Cremeweiß #F9F7F6, Hellgrün #3F4F44, Dunkelgrün #2C3930, Hellbraun #BA8B68, Dunkelbraun #8D5637 */
-:root{color-scheme:dark;--bg:#171717;--ink:#F9F7F6;--soft:#F9F7F6;--ac:#BA8B68;--li:#3F4F44;--ease:cubic-bezier(.3,.8,.3,1)}
+:root{color-scheme:dark;--bg:#171717;--ink:#F9F7F6;--soft:#F9F7F6;--ac:#BA8B68;--li:#3F4F44;--ease:cubic-bezier(.3,.8,.3,1);--klapp:cubic-bezier(.4,0,.2,1)}
 :root[data-theme=light]{color-scheme:light;--bg:#F9F7F6;--ink:#171717;--soft:#2C3930;--ac:#8D5637;--li:#BA8B68}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -64,9 +64,8 @@ textarea:focus+#stift{visibility:hidden}
 .klein{margin-top:14px;font-size:.875rem;text-align:center;color:var(--soft)}.punkte{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px;font-size:.875rem;line-height:1.45}.punkte li{display:flex;gap:10px}.punkte svg{flex:none;width:1.15em;height:1.15em;margin-top:.15em;color:var(--ac)}.klein a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 details{border-bottom:1px solid var(--li)}details:last-child{border:0}#liste{margin-top:22px;text-align:left}
 summary{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 0;font-weight:500;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}summary svg{flex:none;width:20px;height:20px;color:var(--ac);transition:transform .35s var(--ease)}summary span{flex:1}summary .bild{width:22px;height:22px}details[open] .plus{transform:rotate(45deg)}
+summary::-webkit-details-marker{display:none}summary svg{flex:none;width:20px;height:20px;color:var(--ac);transition:transform .8s var(--klapp)}summary span{flex:1}summary .bild{width:22px;height:22px}details[open]:not(.zu) .plus{transform:rotate(45deg)}
 details p{padding:0 0 18px}details a{color:var(--ac);font-weight:500}
-@supports(interpolate-size:allow-keywords){:root{interpolate-size:allow-keywords}details::details-content{height:0;overflow:clip;transition:height .42s var(--ease),content-visibility .42s allow-discrete}details[open]::details-content{height:auto}}
 /* Fortschritt im Planer */
 .weg{position:sticky;bottom:0;background:var(--bg);width:100%;max-width:400px;margin:0 auto;padding:10px 0 max(14px,env(safe-area-inset-bottom,0px));text-align:center;font-size:.875rem;color:var(--soft)}.weg[hidden],.weg:not([hidden])+footer{display:none}
 .weg div{display:flex;gap:8px;margin-top:8px}.weg i{flex:1;height:6px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--li);overflow:hidden}
@@ -141,7 +140,15 @@ Kleidung:'M20.380 3.460 16 2a4 4 0 0 1-8 0L3.620 3.460a2 2 0 0 0-1.340 2.230l.58
 /* ========================= */
 
 const $=i=>document.getElementById(i),schritte=[...$('planen').children],blicke=[$('start'),...schritte];
-$('liste').innerHTML=INFOS.map(([f,a])=>`<details name="i"><summary><svg class="bild" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[f]||''}"/></svg><span>${f}</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>${a}</p></details>`).join('');
+$('liste').innerHTML=INFOS.map(([f,a])=>`<details><summary><svg class="bild" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[f]||''}"/></svg><span>${f}</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>${a}</p></details>`).join('');
+/* Aufklapper: 0,8 s auf und zu, immer nur einer offen. Per Skript, weil das iPhone die reine CSS-Lösung nicht kann */
+const klappe=(d,auf)=>{const h=d.offsetHeight,p=d.querySelector('p'),o=d.open?getComputedStyle(p).opacity:0;d.an?.forEach(a=>a.cancel());
+d.open=true;d.classList.toggle('zu',!auf);d.style.overflow='hidden';
+const ziel=auf?d.offsetHeight:d.offsetHeight-p.offsetHeight,opt={duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:800,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'};
+const an=d.an=[d.animate({height:[h+'px',ziel+'px']},opt),p.animate({opacity:[o,auf?1:0]},opt)];
+an[0].onfinish=()=>{if(d.an!==an)return;if(!auf)d.open=false;d.classList.remove('zu');d.style.overflow='';an.forEach(a=>a.cancel());d.an=null}};
+$('liste').addEventListener('click',e=>{const s=e.target.closest('summary');if(!s)return;e.preventDefault();const d=s.parentElement,auf=!d.open||d.classList.contains('zu');
+if(auf)$('liste').querySelectorAll('details[open]:not(.zu)').forEach(x=>{if(x!==d)klappe(x,false)});klappe(d,auf)});
 
 let z={s:0,tag:null,p:[1,0,0],name:'',text:null},jetzt=0;
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
