@@ -87,6 +87,11 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 .ht-wir-freuen-uns{--t:url(titel/wir-freuen-uns.png);width:9.067em;aspect-ratio:9.545/1.237}
 .ht-auf-dich{--t:url(titel/auf-dich.png);width:4.979em;aspect-ratio:5.241/1.237}
 </style>
+<style id="untertitelschrift">/* Untertitel in Glock Grotesk Medium (Wortbilder aus Canva), Farbe kommt aus der Seite */
+.blick h2,.blick label{font-family:Poppins,system-ui,sans-serif;font-weight:500;word-spacing:.14em}
+.us{--k:0.9em;display:inline-block;position:relative;overflow:hidden;white-space:nowrap;text-indent:101%;letter-spacing:0;width:calc(var(--w)*var(--k)/72);height:calc(1.56*var(--k));margin:calc(-.45*var(--k)) 0 calc(-.2*var(--k));vertical-align:calc(-.16*var(--k))}
+.us::before{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url(titel/untertitel.png) calc(var(--x)*var(--k)/-72) calc(var(--y)*var(--k)/-72)/calc(1400*var(--k)/72) calc(348*var(--k)/72) no-repeat;mask:url(titel/untertitel.png) calc(var(--x)*var(--k)/-72) calc(var(--y)*var(--k)/-72)/calc(1400*var(--k)/72) calc(348*var(--k)/72) no-repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact;forced-color-adjust:none}
+</style>
 </head>
 <body><div class="seite">
 <header><a href="https://kirchefuerlippstadt.de"><img class="lg-d" src="img/logo-sand.png" alt="" width="27" height="46"><img class="lg-l" src="img/logo-anthrazit.png" alt="" width="27" height="46">Kirche für Lippstadt</a><button type="button" id="theme" aria-label="Hell/Dunkel wechseln"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></header>
@@ -108,6 +113,12 @@ if(t)R.dataset.theme=t;else if(!R.dataset.theme&&matchMedia("(prefers-color-sche
 <div class="weg" id="weg" hidden><p id="wegtext" aria-live="polite"></p><div aria-hidden="true"><i></i><i></i><i></i></div></div>
 <footer><a href="https://steps.kirchefuerlippstadt.de/impressum/">Impressum</a><a href="https://steps.kirchefuerlippstadt.de/datenschutz/">Datenschutz</a></footer>
 </div>
+<script>/* Untertitel als Wortbilder in Glock Grotesk Medium (Canva). Fehlt ein Wort im Bild, bleibt der ganze Text in Poppins. */
+{const W={"Nachricht":[0,0,465],"kommen?":[469,0,464],"möchtest":[937,0,443],"kommt?":[0,116,390],"Wann":[394,116,281],"Deine":[679,116,263],"heißt":[946,116,237],"Wer":[0,232,221],"Wie":[225,232,210],"du?":[439,232,173],"du":[616,232,122]},S=".blick h2,.blick label",ok=t=>t in W||!/[\p{L}\p{N}]/u.test(t),teile=s=>s.split(/(\s+)|(?<=[-\/])(?=\S)/).filter(Boolean);
+const eins=e=>{const n=[...e.childNodes].filter(k=>k.nodeType===3&&/\S/.test(k.data));if(!n.length||!n.every(k=>teile(k.data).every(ok)))return;
+n.filter(k=>teile(k.data).some(t=>t in W)).forEach(k=>{const f=document.createDocumentFragment();teile(k.data).forEach(t=>{const w=W[t];if(!w)return f.append(t);const s=document.createElement("wort-bild");s.className="us";s.textContent=t;s.style.cssText="--x:"+w[0]+";--y:"+w[1]+";--w:"+w[2];f.append(s)});k.replaceWith(f)})};
+window.untertitel=()=>document.querySelectorAll(S).forEach(eins);untertitel();
+new MutationObserver(untertitel).observe(document.body,{childList:true,subtree:true,characterData:true})}</script>
 <script>
 {
 /* ===== Hier anpassen ===== */
