@@ -64,7 +64,7 @@ textarea:focus+#stift{visibility:hidden}
 .klein{margin-top:14px;font-size:.875rem;text-align:center;color:var(--soft)}.punkte{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px;font-size:.875rem;line-height:1.45}.punkte li{display:flex;gap:10px}.punkte svg{flex:none;width:1.15em;height:1.15em;margin-top:.15em;color:var(--ac)}.klein a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 details{border-bottom:1px solid var(--li)}details:last-child{border:0}#liste{margin-top:22px;text-align:left}
 summary{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 0;font-weight:500;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}summary svg{flex:none;width:20px;height:20px;color:var(--ac);transition:transform .8s var(--klapp)}summary span{flex:1}summary .bild{width:22px;height:22px}details[open]:not(.zu) .plus{transform:rotate(45deg)}
+summary::-webkit-details-marker{display:none}summary svg{flex:none;width:20px;height:20px;color:var(--ac);transition:transform .65s var(--klapp)}summary span{flex:1}summary .bild{width:22px;height:22px}details[open]:not(.zu) .plus{transform:rotate(45deg)}
 details p{padding:0 0 18px}details a{color:var(--ac);font-weight:500}
 /* Fortschritt im Planer */
 .weg{position:sticky;bottom:0;background:var(--bg);width:100%;max-width:400px;margin:0 auto;padding:10px 0 max(14px,env(safe-area-inset-bottom,0px));text-align:center;font-size:.875rem;color:var(--soft)}.weg[hidden],.weg:not([hidden])+footer{display:none}
@@ -141,10 +141,10 @@ Kleidung:'M20.380 3.460 16 2a4 4 0 0 1-8 0L3.620 3.460a2 2 0 0 0-1.340 2.230l.58
 
 const $=i=>document.getElementById(i),schritte=[...$('planen').children],blicke=[$('start'),...schritte];
 $('liste').innerHTML=INFOS.map(([f,a])=>`<details><summary><svg class="bild" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[f]||''}"/></svg><span>${f}</span><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>${a}</p></details>`).join('');
-/* Aufklapper: 0,8 s auf und zu, immer nur einer offen. Per Skript, weil das iPhone die reine CSS-Lösung nicht kann */
+/* Aufklapper: 0,65 s auf und zu, immer nur einer offen. Per Skript, weil das iPhone die reine CSS-Lösung nicht kann */
 const klappe=(d,auf)=>{const h=d.offsetHeight,p=d.querySelector('p'),o=d.open?getComputedStyle(p).opacity:0;d.an?.forEach(a=>a.cancel());
 d.open=true;d.classList.toggle('zu',!auf);d.style.overflow='hidden';
-const ziel=auf?d.offsetHeight:d.offsetHeight-p.offsetHeight,opt={duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:800,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'};
+const ziel=auf?d.offsetHeight:d.offsetHeight-p.offsetHeight,opt={duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:650,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'};
 const an=d.an=[d.animate({height:[h+'px',ziel+'px']},opt),p.animate({opacity:[o,auf?1:0]},opt)];
 an[0].onfinish=()=>{if(d.an!==an)return;if(!auf)d.open=false;d.classList.remove('zu');d.style.overflow='';an.forEach(a=>a.cancel());d.an=null}};
 $('liste').addEventListener('click',e=>{const s=e.target.closest('summary');if(!s)return;e.preventDefault();const d=s.parentElement,auf=!d.open||d.classList.contains('zu');
